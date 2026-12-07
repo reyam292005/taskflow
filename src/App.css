@@ -1,0 +1,157 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fb;
+  color: #20243a;
+}
+
+.dashboard {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #6550ed;
+}
+
+.status {
+  color: #777;
+  font-size: 14px;
+}
+
+.welcome {
+  margin: 65px 0 30px;
+}
+
+.welcome p:first-child {
+  color: #6550ed;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.welcome h1 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.welcome p:last-child {
+  color: #777;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.stats article,
+.task-section {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.stats article span {
+  display: block;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.stats strong {
+  font-size: 30px;
+  color: #6550ed;
+}
+
+.task-section h2 {
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+input[aria-label="New task"] {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #6550ed;
+  color: white;
+  cursor: pointer;
+}
+
+li {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.delete {
+  background: #f04449;
+}
+
+.empty {
+  color: #888;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #999;
+  margin-top: 35px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome h1 {
+    font-size: 29px;
+  }
+
+  form {
+    flex-wrap: wrap;
+  }
+}
