@@ -17,7 +17,7 @@ describe('TaskFlow Dashboard Tests', () => {
     render(<App />);
 
     expect(
-      screen.getByText('Manage your tasks.')
+      screen.getByText('Welcome to TaskFlow!')
     ).toBeInTheDocument();
   });
 
