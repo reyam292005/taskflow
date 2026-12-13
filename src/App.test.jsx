@@ -16,9 +16,13 @@ describe('TaskFlow Dashboard Tests', () => {
   it('renders the dashboard title', () => {
     render(<App />);
 
-    expect(
-      screen.getByText('Welcome to TaskFlow!')
-    ).toBeInTheDocument();
+  expect(
+  screen.getByRole('heading', { name: 'Welcome to TaskFlow!' })
+).toBeInTheDocument();
+
+expect(
+  screen.getByRole('heading', { name: 'My Tasks' })
+).toBeInTheDocument();
   });
 
   it('displays the initial tasks', () => {
@@ -78,6 +82,7 @@ describe('TaskFlow Dashboard Tests', () => {
     fireEvent.click(checkbox);
 
     expect(checkbox).toBeChecked();
+
     expect(screen.getByTestId('completed-count'))
       .toHaveTextContent('2');
   });
