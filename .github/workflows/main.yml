@@ -1,3 +1,4 @@
+
 name: TaskFlow CI-CD Pipeline
 
 on:
@@ -65,6 +66,12 @@ jobs:
 
       - name: Build Application
         run: npm run build
+
+      - name: Verify Build Output
+        run: |
+          test -d ./dist
+          test -n "$(ls -A ./dist)"
+          echo "Build output verified successfully."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
