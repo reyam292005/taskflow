@@ -18,10 +18,34 @@ concurrency:
 
 jobs:
 
-  # JOB 1: TEST
+  # JOB 0: LINT
+  lint:
+    name: Run Oxlint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Lint
+        run: npm run lint
+
+
+
+   # JOB 1: TEST
   test:
     name: Run Automated Tests
     runs-on: ubuntu-latest
+    needs: lint
 
     steps:
       - name: Checkout Repository
