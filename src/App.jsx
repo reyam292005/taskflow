@@ -54,6 +54,7 @@ function App() {
         <p>YOUR WORKSPACE</p>
        <h1>Welcome to TaskFlow!</h1>
         <p>Stay organized and get things done.</p>
+        <p>Manage your tasks.</p>
       </section>
 
       <section className="stats">
