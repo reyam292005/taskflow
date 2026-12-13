@@ -44,7 +44,7 @@ npm install
 
 3. Start the development server:
 
-npm run dev
+npm run devv
 
 4. Run tests:
 
