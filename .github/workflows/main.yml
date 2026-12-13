@@ -40,7 +40,14 @@ jobs:
         run: npm ci
 
       - name: Run Tests
-        run: npm test
+        run: npm test 2>&1 | tee test-report.txt
+
+      - name: Upload Test Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-report.txt
 
 
   # JOB 2: BUILD
